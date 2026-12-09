@@ -1,0 +1,85 @@
+{
+  "golden_version": "v0",
+  "documents": 3,
+  "readings": {
+    "final": {
+      "trade_name": 3,
+      "revision_date": 3,
+      "hazard_sets": 3,
+      "all_fields": 3,
+      "tp": 11,
+      "fp": 0,
+      "fn": 0,
+      "available": 3,
+      "code_recall": 1.0,
+      "code_precision": 1.0
+    },
+    "rules": {
+      "trade_name": 3,
+      "revision_date": 3,
+      "hazard_sets": 3,
+      "all_fields": 3,
+      "tp": 11,
+      "fp": 0,
+      "fn": 0,
+      "available": 3,
+      "code_recall": 1.0,
+      "code_precision": 1.0
+    },
+    "llm": {
+      "trade_name": 3,
+      "revision_date": 3,
+      "hazard_sets": 3,
+      "all_fields": 3,
+      "tp": 11,
+      "fp": 0,
+      "fn": 0,
+      "available": 3,
+      "code_recall": 1.0,
+      "code_precision": 1.0
+    }
+  },
+  "routing": {
+    "trade_name": {
+      "correct_auto": 1,
+      "correct_review": 2,
+      "wrong_auto": 0,
+      "wrong_review": 0
+    },
+    "revision_date": {
+      "correct_auto": 1,
+      "correct_review": 2,
+      "wrong_auto": 0,
+      "wrong_review": 0
+    },
+    "hazard_statements": {
+      "correct_auto": 1,
+      "correct_review": 2,
+      "wrong_auto": 0,
+      "wrong_review": 0
+    }
+  },
+  "errors": [],
+  "review_decisions": [
+    {
+      "document": "assSDS-120636860.pdf",
+      "needs_review": true,
+      "reasons": [
+        "trade_name: text_layer_mismatch"
+      ]
+    },
+    {
+      "document": "assSDS-123006278.pdf",
+      "needs_review": false,
+      "reasons": []
+    },
+    {
+      "document": "assSDS-128374293.pdf",
+      "needs_review": true,
+      "reasons": [
+        "trade_name: text_layer_mismatch"
+      ]
+    }
+  ],
+  "wrong_and_auto_accepted": 0
+}

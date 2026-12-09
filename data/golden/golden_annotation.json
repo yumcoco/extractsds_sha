@@ -1,0 +1,23 @@
+{
+  "version": "v0",
+  "labelled_by": "ShaLi",
+  "expert_verified": false,
+  "rules": "Values as shown on the rendered page. Trade name verbatim, including pack size. Revision date as dd/mm/yyyy, never the print or issue date. Hazard codes: every H and EUH code in section 2.2, supplemental information included, combined codes split, each once, in document order.",
+  "documents": {
+    "assSDS-120636860.pdf": {
+      "trade_name": "GRF SILICONE S-200 TR CQ 300ML*12 L001",
+      "revision_date": "15/07/2026",
+      "hazard_statements": ["EUH208", "EUH210"]
+    },
+    "assSDS-123006278.pdf": {
+      "trade_name": "Kroon-Oil Fuel Optimix 2T",
+      "revision_date": "21/07/2026",
+      "hazard_statements": ["H224", "H304", "H315", "H336", "H411"]
+    },
+    "assSDS-128374293.pdf": {
+      "trade_name": "BIS CONTACT KIT TR BD 100ML*6 NLFR",
+      "revision_date": "20/04/2026",
+      "hazard_statements": ["H225", "H319", "H336", "EUH066"]
+    }
+  }
+}

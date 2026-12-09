@@ -1,0 +1,72 @@
+{
+  "type": "object",
+  "properties": {
+    "trade_name": {
+      "type": "object",
+      "properties": {
+        "value": {
+          "type": "string",
+          "nullable": true
+        },
+        "quote": {
+          "type": "string",
+          "nullable": true
+        }
+      },
+      "required": [
+        "value",
+        "quote"
+      ]
+    },
+    "revision_date": {
+      "type": "object",
+      "properties": {
+        "value": {
+          "type": "string",
+          "nullable": true
+        },
+        "label": {
+          "type": "string",
+          "nullable": true
+        },
+        "quote": {
+          "type": "string",
+          "nullable": true
+        }
+      },
+      "required": [
+        "value",
+        "label",
+        "quote"
+      ]
+    },
+    "hazard_statements": {
+      "type": "object",
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": [
+            "listed",
+            "not_applicable",
+            "not_found"
+          ]
+        },
+        "codes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "status",
+        "codes"
+      ]
+    }
+  },
+  "required": [
+    "trade_name",
+    "revision_date",
+    "hazard_statements"
+  ]
+}

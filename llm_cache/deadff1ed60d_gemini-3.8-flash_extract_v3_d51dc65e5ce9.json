@@ -1,0 +1,22 @@
+{
+  "model": "gemini-3.8-flash",
+  "model_version": "gemini-3.8-flash",
+  "prompt_version": "extract_v3",
+  "thinking_level": "low",
+  "created": "2026-12-09T16:42:00+00:00",
+  "seconds": 195.39,
+  "attempt": 2,
+  "failed_attempts": [
+    {
+      "attempt": 1,
+      "seconds": 0.12,
+      "error": "ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.g"
+    }
+  ],
+  "tokens": {
+    "prompt": 2339,
+    "output": 220,
+    "thinking": null
+  },
+  "response_text": "{\n  \"trade_name\": {\n    \"value\": \"Kroon-Oil Fuel Optimix 2T\",\n    \"quote\": \"Handelsnaam : Kroon-Oil Fuel Optimix 2T\"\n  },\n  \"revision_date\": {\n    \"value\": \"21-7-2026\",\n    \"label\": \"Datum herziening\",\n    \"quote\": \"Datum van uitgave: 22-11-2018 Datum herziening: 21-7-2026 Vervangt versie van: 7-12-2023 Versie: 1.10\"\n  },\n  \"hazard_statements\": {\n    \"status\": \"listed\",\n    \"codes\": [\n      \"H224\",\n      \"H304\",\n      \"H315\",\n      \"H336\",\n      \"H411\"\n    ]\n  }\n}"
+}

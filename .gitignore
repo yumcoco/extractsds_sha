@@ -1,0 +1,12 @@
+# Secrets: the Gemini API key lives only in .env
+.env
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+
+# OS
+.DS_Store

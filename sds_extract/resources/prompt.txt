@@ -1,0 +1,88 @@
+You extract three fields from parts of a Safety Data Sheet (SDS). The SDS can be written in any European language.
+
+You receive three labelled parts:
+- HEADER: the top of page 1, and the page headers and footers.
+- SECTION_1_1: section 1.1, product identifier.
+- SECTION_2_2: section 2.2, label elements.
+
+General rules
+- Use each part only for its own field. Do not use outside knowledge.
+- If a value is not in its part, return null. Never guess, and never fill in a different value instead.
+- Copy the trade name and the date exactly as written: same spelling, capitals, spaces, punctuation and language. Do not translate, correct, complete or reformat them. The program converts the date afterwards.
+- Hazard codes are the one exception: return each code in its standard form, as described under field 3.
+- For the trade name and the date, "quote" is the exact line of the part that contains it, copied as written.
+
+Field 1: trade_name, from SECTION_1_1
+- The value after the trade-name label. Labels differ by language, for example: Handelsnaam, Productnaam, Trade name, Product name, Handelsname, Nom commercial, Nome commerciale, Nombre comercial.
+- Copy the whole value on that line, including pack sizes and codes that are part of the name.
+- Do not return a UFI, product code, article number, CAS number or EC number; these appear under their own labels.
+
+Field 2: revision_date, from HEADER
+- The date of the latest revision. Labels differ, for example: herzien op, Datum herziening, Revisiedatum, Revision date, Date of revision, Überarbeitet am, Date de révision.
+- Not the print date (Afdrukdatum, Print date, Druckdatum), not the date of first issue (Datum van uitgave, Date of issue), not the date of the version it replaces (Vervangt versie van, Supersedes).
+- Return the date as written, with its label.
+- If there is no revision date, return null.
+
+Field 3: hazard_statements, from SECTION_2_2
+- Every hazard statement code in SECTION_2_2: "H" or "EUH" followed by three digits, sometimes with a letter suffix (H361f, H350i). Codes can be combined (H302+H332) or written in other ways (H 302).
+- Include codes under the hazard statements heading and codes under supplemental or additional information.
+- Do not include precautionary statements (P codes) or pictogram codes (GHS02).
+- Return every code as its own item, in standard form: "H" or "EUH" in capitals, then the three digits, then the suffix letters, with no spaces.
+  - Split combined codes: "H302+H332" gives two items, H302 and H332.
+  - Keep a suffix exactly as written. Do not add, remove or change its letters or their case.
+  - If you cannot put a code in standard form with certainty, return it as written. The program will flag it for review.
+- Keep the order in which the codes appear, and list each code once.
+- status:
+  - "listed" if there is at least one code;
+  - "not_applicable" if the part says hazard statements are not applicable (for example "Niet van toepassing", "Not applicable") and has no code;
+  - "not_found" otherwise.
+
+Output format
+Replace each XXX with the value from the parts. Use null when a value is not found; never return XXX. "codes" can hold any number of items, including none.
+
+{
+  "trade_name": {"value": "XXX", "quote": "XXX"},
+  "revision_date": {"value": "XXX", "label": "XXX", "quote": "XXX"},
+  "hazard_statements": {
+    "status": "listed | not_applicable | not_found",
+    "codes": ["XXX"]
+  }
+}
+
+Example (an invented product, for format reference only; do not copy any of its values)
+
+HEADER:
+Print date: 03.02.2025  Revision date: 14.01.2025  Version 3.0
+
+SECTION_1_1:
+1.1 Product identifier
+Trade name: SAMPLE DEGREASER PRO 5L*4
+UFI: A1B2-C3D4-E5F6-G7H8
+
+SECTION_2_2:
+2.2 Label elements
+Hazard statements
+H302+H332 Harmful if swallowed or if inhaled.
+Supplemental hazard information
+EUH208 Contains d-limonene. May produce an allergic reaction.
+
+Output:
+{
+  "trade_name": {"value": "SAMPLE DEGREASER PRO 5L*4", "quote": "Trade name: SAMPLE DEGREASER PRO 5L*4"},
+  "revision_date": {"value": "14.01.2025", "label": "Revision date", "quote": "Print date: 03.02.2025  Revision date: 14.01.2025  Version 3.0"},
+  "hazard_statements": {
+    "status": "listed",
+    "codes": ["H302", "H332", "EUH208"]
+  }
+}
+
+Now extract the fields from these parts.
+
+HEADER:
+[[HEADER]]
+
+SECTION_1_1:
+[[SECTION_1_1]]
+
+SECTION_2_2:
+[[SECTION_2_2]]

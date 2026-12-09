@@ -1,0 +1,39 @@
+[
+  {
+    "source_file": "assSDS-120636860.pdf",
+    "sha256": "16c5d170f7813ba5d8c583e9f5f2131785063142cf00a15981e4ad69c6baae35",
+    "trade_name": "GRF SILICONE S-200 TR CQ 300ML*12 L001",
+    "revision_date": "15/07/2026",
+    "hazard_statements": "EUH208, EUH210",
+    "hazard_status": "listed",
+    "needs_review": true,
+    "review_reasons": [
+      "trade_name: text_layer_mismatch"
+    ],
+    "run_id": "20261209T191258Z_replay"
+  },
+  {
+    "source_file": "assSDS-123006278.pdf",
+    "sha256": "deadff1ed60d1b2973b7c24b8a37ede375f4682facc5d8372c481fb0c4d84f7e",
+    "trade_name": "Kroon-Oil Fuel Optimix 2T",
+    "revision_date": "21/07/2026",
+    "hazard_statements": "H224, H304, H315, H336, H411",
+    "hazard_status": "listed",
+    "needs_review": false,
+    "review_reasons": [],
+    "run_id": "20261209T191258Z_replay"
+  },
+  {
+    "source_file": "assSDS-128374293.pdf",
+    "sha256": "ece185b5a2e6d2826ddeb291aeae95a4e9aa4f620c4a0d88e612c34b68008745",
+    "trade_name": "BIS CONTACT KIT TR BD 100ML*6 NLFR",
+    "revision_date": "20/04/2026",
+    "hazard_statements": "H225, H319, H336, EUH066",
+    "hazard_status": "listed",
+    "needs_review": true,
+    "review_reasons": [
+      "trade_name: text_layer_mismatch"
+    ],
+    "run_id": "20261209T191258Z_replay"
+  }
+]

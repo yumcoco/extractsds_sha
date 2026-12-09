@@ -1,0 +1,26 @@
+# H and EUH codes accepted as valid (check `invalid_value`).
+# Compiled for the prototype from CLP Regulation (EC) No 1272/2008, Annex III (hazard
+# statements) and Annex II (supplemental EUH statements), as amended up to Delegated
+# Regulation (EU) 2023/707. It also keeps a few codes that amendments removed or that
+# newer GHS revisions added (EUH001, EUH006, H209-H211), so that real SDSs are not
+# flagged by mistake. A missing code only causes a review flag, never a wrong value.
+# Verify against the consolidated text on EUR-Lex before production.
+
+# Physical hazards
+H200 H201 H202 H203 H204 H205 H206 H207 H208 H209 H210 H211
+H220 H221 H222 H223 H224 H225 H226 H228 H229 H230 H231 H232
+H240 H241 H242 H250 H251 H252 H260 H261 H270 H271 H272 H280 H281 H290
+
+# Health hazards (suffixed codes are separate statements)
+H300 H301 H302 H304 H310 H311 H312 H314 H315 H317 H318 H319
+H330 H331 H332 H334 H335 H336 H340 H341 H350 H350i H351
+H360 H360F H360D H360FD H360Fd H360Df H361 H361f H361d H361fd H362
+H370 H371 H372 H373
+
+# Environmental hazards
+H400 H410 H411 H412 H413 H420
+
+# Supplemental hazard information (EUH)
+EUH001 EUH006 EUH014 EUH018 EUH019 EUH029 EUH031 EUH032 EUH044 EUH066 EUH070 EUH071
+EUH201 EUH201A EUH202 EUH203 EUH204 EUH205 EUH206 EUH207 EUH208 EUH209 EUH209A
+EUH210 EUH211 EUH212 EUH380 EUH381 EUH401 EUH430 EUH431 EUH440 EUH441 EUH450 EUH451

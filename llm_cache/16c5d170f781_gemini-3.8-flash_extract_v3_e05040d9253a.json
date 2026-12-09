@@ -1,0 +1,22 @@
+{
+  "model": "gemini-3.8-flash",
+  "model_version": "gemini-3.8-flash",
+  "prompt_version": "extract_v3",
+  "thinking_level": "low",
+  "created": "2026-12-09T16:23:07+00:00",
+  "seconds": 195.67,
+  "attempt": 2,
+  "failed_attempts": [
+    {
+      "attempt": 1,
+      "seconds": 69.18,
+      "error": "ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
+    }
+  ],
+  "tokens": {
+    "prompt": 1707,
+    "output": 217,
+    "thinking": null
+  },
+  "response_text": "{\n  \"trade_name\": {\n    \"value\": \"GRF SILICONE S-200 TR CQ 300ML*12 L001\",\n    \"quote\": \"· Handelsnaam: GRF SILICONE S-200 TR CQ 300ML*12 L001\"\n  },\n  \"revision_date\": {\n    \"value\": \"15.07.2026\",\n    \"label\": \"herzien op\",\n    \"quote\": \"Afdrukdatum: 15.07.2026 Versienummer 24 (vervangt versie 23) herzien op: 15.07.2026\"\n  },\n  \"hazard_statements\": {\n    \"status\": \"listed\",\n    \"codes\": [\n      \"EUH208\",\n      \"EUH210\"\n    ]\n  }\n}"
+}

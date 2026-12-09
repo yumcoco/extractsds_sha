@@ -1,0 +1,22 @@
+{
+  "model": "gemini-3.8-flash",
+  "model_version": "gemini-3.8-flash",
+  "prompt_version": "extract_v3",
+  "thinking_level": "low",
+  "created": "2026-12-09T16:30:47+00:00",
+  "seconds": 134.35,
+  "attempt": 2,
+  "failed_attempts": [
+    {
+      "attempt": 1,
+      "seconds": 3.3,
+      "error": "ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
+    }
+  ],
+  "tokens": {
+    "prompt": 2067,
+    "output": 213,
+    "thinking": null
+  },
+  "response_text": "{\n  \"trade_name\": {\n    \"value\": \"BIS CONTACT KIT TR BD 100ML*6 NLFR\",\n    \"quote\": \"· Handelsnaam: BIS CONTACT KIT TR BD 100ML*6 NLFR\"\n  },\n  \"revision_date\": {\n    \"value\": \"20.04.2026\",\n    \"label\": \"herzien op\",\n    \"quote\": \"Afdrukdatum: 08.07.2026 Versienummer 43 (vervangt versie 42) herzien op: 20.04.2026\"\n  },\n  \"hazard_statements\": {\n    \"status\": \"listed\",\n    \"codes\": [\n      \"H225\",\n      \"H319\",\n      \"H336\",\n      \"EUH066\"\n    ]\n  }\n}"
+}

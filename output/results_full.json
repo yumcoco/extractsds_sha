@@ -1,0 +1,870 @@
+{
+  "run": {
+    "run_id": "20261209T191258Z_replay",
+    "mode": "replay",
+    "input": "data/pdf",
+    "started": "2026-12-09T19:12:58+00:00",
+    "python": "3.12.2",
+    "platform": "macOS-15.7.9-x86_64-i386-64bit",
+    "packages": {
+      "pypdfium2": "5.15.2",
+      "google-genai": "3.8.0",
+      "python-dotenv": "1.2.4"
+    },
+    "llm": {
+      "model": "gemini-3.8-flash",
+      "thinking_level": "low",
+      "temperature": "model default (not set)",
+      "prompt_version": "extract_v3",
+      "context": "three labelled regions: header area, section 1.1, section 2.2"
+    },
+    "finished": "2026-12-09T19:13:00+00:00",
+    "summary": {
+      "documents": 3,
+      "auto_accepted": 1,
+      "sent_to_review": 2,
+      "failed": 0
+    }
+  },
+  "documents": [
+    {
+      "source_file": "assSDS-120636860.pdf",
+      "sha256": "16c5d170f7813ba5d8c583e9f5f2131785063142cf00a15981e4ad69c6baae35",
+      "status": "ok",
+      "pages": 10,
+      "fields": {
+        "trade_name": {
+          "value": "GRF SILICONE S-200 TR CQ 300ML*12 L001",
+          "method": "rules+llm",
+          "rules": "GRF SILICONE S-200 TR CQ 300ML*12 L001",
+          "llm": "GRF SILICONE S-200 TR CQ 300ML*12 L001",
+          "hidden_text": "Super Silicone Kitchen",
+          "page": 1,
+          "box": [
+            81.4,
+            623.2,
+            366.0,
+            634.3
+          ],
+          "quote": "· Handelsnaam: GRF SILICONE S-200 TR CQ 300ML*12 L001"
+        },
+        "revision_date": {
+          "value": "15/07/2026",
+          "as_written": "15.07.2026",
+          "label": "herzien op",
+          "method": "rules+llm",
+          "rules": "15/07/2026",
+          "llm": "15/07/2026",
+          "day_first": true,
+          "page": 1,
+          "box": [
+            67.9,
+            705.5,
+            527.1,
+            714.9
+          ],
+          "quote": "Afdrukdatum: 15.07.2026 Versienummer 24 (vervangt versie 23) herzien op: 15.07.2026"
+        },
+        "hazard_statements": {
+          "value": [
+            "EUH208",
+            "EUH210"
+          ],
+          "status": "listed",
+          "method": "rules+llm",
+          "rules": [
+            "EUH208",
+            "EUH210"
+          ],
+          "llm": [
+            "EUH208",
+            "EUH210"
+          ],
+          "llm_status": "listed",
+          "codes": [
+            {
+              "code": "EUH208",
+              "as_written": "EUH208",
+              "suspect": null,
+              "found_by": "rules+llm",
+              "page": 1,
+              "box": [
+                87.1,
+                238.4,
+                473.2,
+                247.9
+              ],
+              "quote": "EUH208 Bevat 3-aminopropyltriethoxysilaan. Kan een allergische reactie veroorzaken."
+            },
+            {
+              "code": "EUH210",
+              "as_written": "EUH210",
+              "suspect": null,
+              "found_by": "rules+llm",
+              "page": 1,
+              "box": [
+                87.1,
+                227.2,
+                351.3,
+                236.6
+              ],
+              "quote": "EUH210 Veiligheidsinformatieblad op verzoek verkrijgbaar."
+            }
+          ]
+        }
+      },
+      "reference": {
+        "other_dates": [
+          {
+            "role": "print",
+            "label": "Afdrukdatum",
+            "as_written": "15.07.2026",
+            "value": "15/07/2026"
+          }
+        ],
+        "hidden_trade_name": "Super Silicone Kitchen"
+      },
+      "checks": [
+        {
+          "field": "trade_name",
+          "check": "section_not_found",
+          "passed": true,
+          "detail": "section 1.1"
+        },
+        {
+          "field": "trade_name",
+          "check": "value_not_found",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "field": "trade_name",
+          "check": "text_layer_mismatch",
+          "passed": false,
+          "detail": "hidden text on the same line: 'Super Silicone Kitchen'"
+        },
+        {
+          "field": "trade_name",
+          "check": "rules_llm_disagree",
+          "passed": true,
+          "detail": "rules='GRF SILICONE S-200 TR CQ 300ML*12 L001' llm='GRF SILICONE S-200 TR CQ 300ML*12 L001'"
+        },
+        {
+          "field": "trade_name",
+          "check": "value_not_in_source",
+          "passed": true,
+          "detail": "llm='GRF SILICONE S-200 TR CQ 300ML*12 L001'"
+        },
+        {
+          "field": "revision_date",
+          "check": "value_not_found",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "field": "revision_date",
+          "check": "invalid_value",
+          "passed": true,
+          "detail": "dates in this document contradict each other on day/month order"
+        },
+        {
+          "field": "revision_date",
+          "check": "invalid_value",
+          "passed": true,
+          "detail": "different revision dates in the header area"
+        },
+        {
+          "field": "revision_date",
+          "check": "rules_llm_disagree",
+          "passed": true,
+          "detail": "rules='15/07/2026' llm='15.07.2026'"
+        },
+        {
+          "field": "revision_date",
+          "check": "value_not_in_source",
+          "passed": true,
+          "detail": "llm='15.07.2026'"
+        },
+        {
+          "field": "revision_date",
+          "check": "invalid_value",
+          "passed": true,
+          "detail": "llm date '15.07.2026' is not a real date"
+        },
+        {
+          "field": "revision_date",
+          "check": "invalid_value",
+          "passed": true,
+          "detail": "revision 15/07/2026 vs print 15/07/2026"
+        },
+        {
+          "field": "hazard_statements",
+          "check": "section_not_found",
+          "passed": true,
+          "detail": "section 2.2"
+        },
+        {
+          "field": "hazard_statements",
+          "check": "value_not_found",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "field": "hazard_statements",
+          "check": "invalid_value",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "field": "hazard_statements",
+          "check": "invalid_value",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "field": "hazard_statements",
+          "check": "rules_llm_disagree",
+          "passed": true,
+          "detail": "rules=['EUH208', 'EUH210'] llm=['EUH208', 'EUH210']"
+        },
+        {
+          "field": "hazard_statements",
+          "check": "value_not_in_source",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "field": "hazard_statements",
+          "check": "section_not_found",
+          "passed": true,
+          "detail": "section 2 (safety net could not run)"
+        },
+        {
+          "field": "hazard_statements",
+          "check": "possible_missed_code",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "field": "hazard_statements",
+          "check": "text_layer_mismatch",
+          "passed": true,
+          "detail": ""
+        }
+      ],
+      "needs_review": true,
+      "review_reasons": [
+        "trade_name: text_layer_mismatch"
+      ],
+      "llm": {
+        "model": "gemini-3.8-flash",
+        "model_version": "gemini-3.8-flash",
+        "prompt_version": "extract_v3",
+        "thinking_level": "low",
+        "cache": "hit",
+        "cache_file": "16c5d170f781_gemini-3.8-flash_extract_v3_e05040d9253a.json",
+        "tokens": {
+          "prompt": 1707,
+          "output": 217,
+          "thinking": null
+        },
+        "seconds": 195.67
+      }
+    },
+    {
+      "source_file": "assSDS-123006278.pdf",
+      "sha256": "deadff1ed60d1b2973b7c24b8a37ede375f4682facc5d8372c481fb0c4d84f7e",
+      "status": "ok",
+      "pages": 15,
+      "fields": {
+        "trade_name": {
+          "value": "Kroon-Oil Fuel Optimix 2T",
+          "method": "rules+llm",
+          "rules": "Kroon-Oil Fuel Optimix 2T",
+          "llm": "Kroon-Oil Fuel Optimix 2T",
+          "hidden_text": null,
+          "page": 1,
+          "box": [
+            36.0,
+            660.3,
+            326.9,
+            669.3
+          ],
+          "quote": "Handelsnaam : Kroon-Oil Fuel Optimix 2T"
+        },
+        "revision_date": {
+          "value": "21/07/2026",
+          "as_written": "21-7-2026",
+          "label": "Datum herziening",
+          "method": "rules+llm",
+          "rules": "21/07/2026",
+          "llm": "21/07/2026",
+          "day_first": true,
+          "page": 1,
+          "box": [
+            183.4,
+            752.5,
+            524.7,
+            760.3
+          ],
+          "quote": "Datum van uitgave: 22-11-2018 Datum herziening: 21-7-2026 Vervangt versie van: 7-12-2023 Versie: 1.10"
+        },
+        "hazard_statements": {
+          "value": [
+            "H224",
+            "H304",
+            "H315",
+            "H336",
+            "H411"
+          ],
+          "status": "listed",
+          "method": "rules+llm",
+          "rules": [
+            "H224",
+            "H304",
+            "H315",
+            "H336",
+            "H411"
+          ],
+          "llm": [
+            "H224",
+            "H304",
+            "H315",
+            "H336",
+            "H411"
+          ],
+          "llm_status": "listed",
+          "codes": [
+            {
+              "code": "H224",
+              "as_written": "H224",
+              "suspect": null,
+              "found_by": "rules+llm",
+              "page": 2,
+              "box": [
+                36.0,
+                610.2,
+                407.0,
+                619.2
+              ],
+              "quote": "Gevarenaanduidingen (CLP) : H224 - Zeer licht ontvlambare vloeistof en damp."
+            },
+            {
+              "code": "H304",
+              "as_written": "H304",
+              "suspect": null,
+              "found_by": "rules+llm",
+              "page": 2,
+              "box": [
+                234.4,
+                599.2,
+                508.8,
+                608.1
+              ],
+              "quote": "H304 - Kan dodelijk zijn als de stof bij inslikken in de luchtwegen terechtkomt."
+            },
+            {
+              "code": "H315",
+              "as_written": "H315",
+              "suspect": null,
+              "found_by": "rules+llm",
+              "page": 2,
+              "box": [
+                234.4,
+                588.2,
+                347.4,
+                597.1
+              ],
+              "quote": "H315 - Veroorzaakt huidirritatie."
+            },
+            {
+              "code": "H336",
+              "as_written": "H336",
+              "suspect": null,
+              "found_by": "rules+llm",
+              "page": 2,
+              "box": [
+                234.4,
+                577.1,
+                422.1,
+                586.0
+              ],
+              "quote": "H336 - Kan slaperigheid of duizeligheid veroorzaken."
+            },
+            {
+              "code": "H411",
+              "as_written": "H411",
+              "suspect": null,
+              "found_by": "rules+llm",
+              "page": 2,
+              "box": [
+                234.4,
+                566.1,
+                509.3,
+                575.0
+              ],
+              "quote": "H411 - Giftig voor in het water levende organismen, met langdurige gevolgen."
+            }
+          ]
+        }
+      },
+      "reference": {
+        "other_dates": [
+          {
+            "role": "issue",
+            "label": "Datum van uitgave",
+            "as_written": "22-11-2018",
+            "value": "22/11/2018"
+          },
+          {
+            "role": "supersedes",
+            "label": "Vervangt versie van",
+            "as_written": "7-12-2023",
+            "value": "07/12/2023"
+          },
+          {
+            "role": "print",
+            "label": "Afdrukdatum",
+            "as_written": "21-7-2026",
+            "value": "21/07/2026"
+          }
+        ],
+        "hidden_trade_name": null
+      },
+      "checks": [
+        {
+          "field": "trade_name",
+          "check": "section_not_found",
+          "passed": true,
+          "detail": "section 1.1"
+        },
+        {
+          "field": "trade_name",
+          "check": "value_not_found",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "field": "trade_name",
+          "check": "text_layer_mismatch",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "field": "trade_name",
+          "check": "rules_llm_disagree",
+          "passed": true,
+          "detail": "rules='Kroon-Oil Fuel Optimix 2T' llm='Kroon-Oil Fuel Optimix 2T'"
+        },
+        {
+          "field": "trade_name",
+          "check": "value_not_in_source",
+          "passed": true,
+          "detail": "llm='Kroon-Oil Fuel Optimix 2T'"
+        },
+        {
+          "field": "revision_date",
+          "check": "value_not_found",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "field": "revision_date",
+          "check": "invalid_value",
+          "passed": true,
+          "detail": "dates in this document contradict each other on day/month order"
+        },
+        {
+          "field": "revision_date",
+          "check": "invalid_value",
+          "passed": true,
+          "detail": "different revision dates in the header area"
+        },
+        {
+          "field": "revision_date",
+          "check": "rules_llm_disagree",
+          "passed": true,
+          "detail": "rules='21/07/2026' llm='21-7-2026'"
+        },
+        {
+          "field": "revision_date",
+          "check": "value_not_in_source",
+          "passed": true,
+          "detail": "llm='21-7-2026'"
+        },
+        {
+          "field": "revision_date",
+          "check": "invalid_value",
+          "passed": true,
+          "detail": "llm date '21-7-2026' is not a real date"
+        },
+        {
+          "field": "revision_date",
+          "check": "invalid_value",
+          "passed": true,
+          "detail": "revision 21/07/2026 vs issue 22/11/2018"
+        },
+        {
+          "field": "revision_date",
+          "check": "invalid_value",
+          "passed": true,
+          "detail": "revision 21/07/2026 vs supersedes 07/12/2023"
+        },
+        {
+          "field": "revision_date",
+          "check": "invalid_value",
+          "passed": true,
+          "detail": "revision 21/07/2026 vs print 21/07/2026"
+        },
+        {
+          "field": "hazard_statements",
+          "check": "section_not_found",
+          "passed": true,
+          "detail": "section 2.2"
+        },
+        {
+          "field": "hazard_statements",
+          "check": "value_not_found",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "field": "hazard_statements",
+          "check": "invalid_value",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "field": "hazard_statements",
+          "check": "invalid_value",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "field": "hazard_statements",
+          "check": "rules_llm_disagree",
+          "passed": true,
+          "detail": "rules=['H224', 'H304', 'H315', 'H336', 'H411'] llm=['H224', 'H304', 'H315', 'H336', 'H411']"
+        },
+        {
+          "field": "hazard_statements",
+          "check": "value_not_in_source",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "field": "hazard_statements",
+          "check": "section_not_found",
+          "passed": true,
+          "detail": "section 2 (safety net could not run)"
+        },
+        {
+          "field": "hazard_statements",
+          "check": "possible_missed_code",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "field": "hazard_statements",
+          "check": "text_layer_mismatch",
+          "passed": true,
+          "detail": ""
+        }
+      ],
+      "needs_review": false,
+      "review_reasons": [],
+      "llm": {
+        "model": "gemini-3.8-flash",
+        "model_version": "gemini-3.8-flash",
+        "prompt_version": "extract_v3",
+        "thinking_level": "low",
+        "cache": "hit",
+        "cache_file": "deadff1ed60d_gemini-3.8-flash_extract_v3_d51dc65e5ce9.json",
+        "tokens": {
+          "prompt": 2339,
+          "output": 220,
+          "thinking": null
+        },
+        "seconds": 195.39
+      }
+    },
+    {
+      "source_file": "assSDS-128374293.pdf",
+      "sha256": "ece185b5a2e6d2826ddeb291aeae95a4e9aa4f620c4a0d88e612c34b68008745",
+      "status": "ok",
+      "pages": 13,
+      "fields": {
+        "trade_name": {
+          "value": "BIS CONTACT KIT TR BD 100ML*6 NLFR",
+          "method": "rules+llm",
+          "rules": "BIS CONTACT KIT TR BD 100ML*6 NLFR",
+          "llm": "BIS CONTACT KIT TR BD 100ML*6 NLFR",
+          "hidden_text": "BISON KIT TRANSPARANT",
+          "page": 1,
+          "box": [
+            81.4,
+            623.2,
+            348.8,
+            634.3
+          ],
+          "quote": "· Handelsnaam: BIS CONTACT KIT TR BD 100ML*6 NLFR"
+        },
+        "revision_date": {
+          "value": "20/04/2026",
+          "as_written": "20.04.2026",
+          "label": "herzien op",
+          "method": "rules+llm",
+          "rules": "20/04/2026",
+          "llm": "20/04/2026",
+          "day_first": true,
+          "page": 1,
+          "box": [
+            67.9,
+            705.5,
+            527.1,
+            714.9
+          ],
+          "quote": "Afdrukdatum: 08.07.2026 Versienummer 43 (vervangt versie 42) herzien op: 20.04.2026"
+        },
+        "hazard_statements": {
+          "value": [
+            "H225",
+            "H319",
+            "H336",
+            "EUH066"
+          ],
+          "status": "listed",
+          "method": "rules+llm",
+          "rules": [
+            "H225",
+            "H319",
+            "H336",
+            "EUH066"
+          ],
+          "llm": [
+            "H225",
+            "H319",
+            "H336",
+            "EUH066"
+          ],
+          "llm_status": "listed",
+          "codes": [
+            {
+              "code": "H225",
+              "as_written": "H225",
+              "suspect": null,
+              "found_by": "rules+llm",
+              "page": 1,
+              "box": [
+                87.1,
+                100.7,
+                279.3,
+                110.1
+              ],
+              "quote": "H225 Licht ontvlambare vloeistof en damp."
+            },
+            {
+              "code": "H319",
+              "as_written": "H319",
+              "suspect": null,
+              "found_by": "rules+llm",
+              "page": 1,
+              "box": [
+                87.1,
+                89.4,
+                259.1,
+                98.9
+              ],
+              "quote": "H319 Veroorzaakt ernstige oogirritatie."
+            },
+            {
+              "code": "H336",
+              "as_written": "H336",
+              "suspect": null,
+              "found_by": "rules+llm",
+              "page": 1,
+              "box": [
+                87.1,
+                78.1,
+                317.2,
+                87.6
+              ],
+              "quote": "H336 Kan slaperigheid of duizeligheid veroorzaken."
+            },
+            {
+              "code": "EUH066",
+              "as_written": "EUH066",
+              "suspect": null,
+              "found_by": "rules+llm",
+              "page": 2,
+              "box": [
+                87.1,
+                506.0,
+                457.6,
+                515.5
+              ],
+              "quote": "EUH066 Herhaalde blootstelling kan een droge of een gebarsten huid veroorzaken."
+            }
+          ]
+        }
+      },
+      "reference": {
+        "other_dates": [
+          {
+            "role": "print",
+            "label": "Afdrukdatum",
+            "as_written": "08.07.2026",
+            "value": "08/07/2026"
+          }
+        ],
+        "hidden_trade_name": "BISON KIT TRANSPARANT"
+      },
+      "checks": [
+        {
+          "field": "trade_name",
+          "check": "section_not_found",
+          "passed": true,
+          "detail": "section 1.1"
+        },
+        {
+          "field": "trade_name",
+          "check": "value_not_found",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "field": "trade_name",
+          "check": "text_layer_mismatch",
+          "passed": false,
+          "detail": "hidden text on the same line: 'BISON KIT TRANSPARANT'"
+        },
+        {
+          "field": "trade_name",
+          "check": "rules_llm_disagree",
+          "passed": true,
+          "detail": "rules='BIS CONTACT KIT TR BD 100ML*6 NLFR' llm='BIS CONTACT KIT TR BD 100ML*6 NLFR'"
+        },
+        {
+          "field": "trade_name",
+          "check": "value_not_in_source",
+          "passed": true,
+          "detail": "llm='BIS CONTACT KIT TR BD 100ML*6 NLFR'"
+        },
+        {
+          "field": "revision_date",
+          "check": "value_not_found",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "field": "revision_date",
+          "check": "invalid_value",
+          "passed": true,
+          "detail": "dates in this document contradict each other on day/month order"
+        },
+        {
+          "field": "revision_date",
+          "check": "invalid_value",
+          "passed": true,
+          "detail": "different revision dates in the header area"
+        },
+        {
+          "field": "revision_date",
+          "check": "rules_llm_disagree",
+          "passed": true,
+          "detail": "rules='20/04/2026' llm='20.04.2026'"
+        },
+        {
+          "field": "revision_date",
+          "check": "value_not_in_source",
+          "passed": true,
+          "detail": "llm='20.04.2026'"
+        },
+        {
+          "field": "revision_date",
+          "check": "invalid_value",
+          "passed": true,
+          "detail": "llm date '20.04.2026' is not a real date"
+        },
+        {
+          "field": "revision_date",
+          "check": "invalid_value",
+          "passed": true,
+          "detail": "revision 20/04/2026 vs print 08/07/2026"
+        },
+        {
+          "field": "hazard_statements",
+          "check": "section_not_found",
+          "passed": true,
+          "detail": "section 2.2"
+        },
+        {
+          "field": "hazard_statements",
+          "check": "value_not_found",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "field": "hazard_statements",
+          "check": "invalid_value",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "field": "hazard_statements",
+          "check": "invalid_value",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "field": "hazard_statements",
+          "check": "rules_llm_disagree",
+          "passed": true,
+          "detail": "rules=['H225', 'H319', 'H336', 'EUH066'] llm=['H225', 'H319', 'H336', 'EUH066']"
+        },
+        {
+          "field": "hazard_statements",
+          "check": "value_not_in_source",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "field": "hazard_statements",
+          "check": "section_not_found",
+          "passed": true,
+          "detail": "section 2 (safety net could not run)"
+        },
+        {
+          "field": "hazard_statements",
+          "check": "possible_missed_code",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "field": "hazard_statements",
+          "check": "text_layer_mismatch",
+          "passed": true,
+          "detail": ""
+        }
+      ],
+      "needs_review": true,
+      "review_reasons": [
+        "trade_name: text_layer_mismatch"
+      ],
+      "llm": {
+        "model": "gemini-3.8-flash",
+        "model_version": "gemini-3.8-flash",
+        "prompt_version": "extract_v3",
+        "thinking_level": "low",
+        "cache": "hit",
+        "cache_file": "ece185b5a2e6_gemini-3.8-flash_extract_v3_1fc7cf0359e9.json",
+        "tokens": {
+          "prompt": 2067,
+          "output": 213,
+          "thinking": null
+        },
+        "seconds": 134.35
+      }
+    }
+  ]
+}

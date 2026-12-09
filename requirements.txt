@@ -1,0 +1,8 @@
+# Tested with Python 3.12.2.
+# Install: python -m pip install -r requirements.txt
+# No system programs are needed (no Tesseract, no Poppler).
+
+pypdfium2==5.15.2      # PDF text, character positions, drawing order and colour
+google-genai==3.8.0    # Gemini API client; only live runs call the model
+python-dotenv==1.2.4   # reads GEMINI_API_KEY from .env
+pytest==9.2.0          # tests
