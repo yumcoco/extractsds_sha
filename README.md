@@ -25,7 +25,7 @@ python -m sds_extract          # rerun the three samples in data/pdf/
 python -m pytest               # run the tests
 ```
 
-`output/results.csv` should hold three records, with `needs_review` set to `True` for Griffon and Bison. Each run rewrites `output/` and `evaluation/` and adds a log to `logs/`; compare the fields and review status, as the run ID and timestamps change every time. Only auto-accepted records, or records a reviewer has confirmed, should be imported into the MDM.
+`output/results.csv` should hold three records, with `needs_review` set to `True` for Griffon and Bison. Each run on the samples rewrites `output/` and `evaluation/` and adds a log to `logs/`; compare the fields and review status, as the run ID and timestamps change every time. Only auto-accepted records, or records a reviewer has confirmed, should be imported into the MDM.
 
 | Mode | What it does |
 | --- | --- |
@@ -62,11 +62,20 @@ The answers to these questions would change the output or the evaluation; until 
 
 ## Evaluation
 
-I labelled the three fields of the three samples by hand from the PDF pages ([`data/golden/`](data/golden/)). The rules reading, the LLM reading and the combined result are each compared with this golden set.
+**Purpose:** to measure how the pipeline performs on the target task: run the full pipeline on documents with hand-labelled answers and compare the results with the labels. It answers two questions: are the values right, and is a wrong value stopped before it reaches the MDM? At the end of each run, documents in the golden set are evaluated automatically ([`evaluate.py`](sds_extract/evaluate.py)) and the report is written to [`evaluation/`](evaluation/). After a change to the rules, the prompt or the model, a rerun shows how the results changed.
 
-The rules, the LLM and the combined result each get **9/9** fields right. Griffon and Bison are sent to review for the trade-name conflict, and the only auto-accepted document, Kroon-Oil, has all three fields right. In one live run, the model call failed for two documents with 503 and 429 errors; the pipeline kept the rules result, sent both to review and finished the batch ([log](logs/run_20261209T163820Z_live.jsonl)). All 11 review reasons have fault-injection tests, each with a case built to trigger it ([`tests/`](tests/)).
+**Golden set:** I labelled the three fields of the three samples by hand from the PDF pages ([`data/golden/`](data/golden/)). This is version v0 and has not been checked by experts. It is the only way to tell right from wrong: the pipeline's checks can only find suspicious values, and an error that passes every check shows up only in a comparison with the golden set.
 
-The three samples were also used to study the layouts and write the rules, and only one was auto-accepted. This evaluation therefore shows only that the pipeline handles these samples as intended; the production error rate has to be measured on independent samples. Per-field results for the rules, LLM and combined results are in the [evaluation report](evaluation/evaluation.md).
+**Metrics:** the rules reading, the LLM reading and the combined result (`final` in the report) are each compared with the golden set.
+
+| Metric | Why |
+| --- | --- |
+| **Field accuracy:** each field separately; for hazard codes also recall (codes missed) and precision (codes added) | One combined score hides which field is wrong, and a missed code is more dangerous than an extra one |
+| **Wrong values auto-accepted:** each value is marked right or wrong against the golden set, then checked for whether the pipeline sent it to review | Only auto-accepted or reviewer-confirmed records should go into the MDM, so errors are acceptable only in records sent to review; this count must be 0 |
+
+**Results:** the rules, the LLM and the combined result each get **9/9** fields right, with code recall and precision of 1.0. **No wrong value is auto-accepted:** Griffon and Bison are sent to review for the trade-name conflict, and the only auto-accepted document, Kroon-Oil, has all three fields right. In one live run, the model call failed for two documents with 503 and 429 errors; the pipeline kept the rules result, sent both to review and finished the batch ([log](logs/run_20261209T163820Z_live.jsonl)). Per-field results for each reading are in the [evaluation report](evaluation/evaluation.md). The three samples were also used to study the layouts and write the rules, and only one was auto-accepted, so this evaluation shows only that the pipeline handles these samples as intended; the production error rate has to be measured on independent samples (next step 3).
+
+**Tests:** the golden set can only test what occurs in the samples, and in a normal run the three samples trigger only one review reason, the trade-name conflict. The other checks are covered by tests: each of the 11 review reasons has a case built to trigger it, such as section 2.2 cut short, a model answer not found in the source, or a PDF without a text layer. All these tests pass ([`tests/`](tests/)).
 
 ## Pipeline
 
@@ -114,12 +123,12 @@ This version covers only three Dutch, single-column SDSs with a text layer. Scan
 
 1. **Wider input coverage:** test scans, two-column layouts and tables first, then choose between OCR, layout analysis and reading the rendered page, based on the failures.
 2. **Languages:** sections are found by number, and codes and dates by format, so these steps do not depend on language; labels, month names and phrases such as "not applicable" are kept in lists per language. Each language needs labelled samples, and error rates are tracked per language.
-3. **An expert-reviewed evaluation set:** first agree the rules for EUH codes, revision dates and review, then have experts label independently and cross-review. Build the regression set by stratified sampling over supplier template, language and layout, with extra hard cases; in production, audit auto-accepted records by stratified random sampling and estimate their error rate with a confidence interval.
+3. **An expert-reviewed evaluation set:** first agree the rules for EUH codes, revision dates and review, then have experts label independently and cross-review. Build this set by stratified sampling over supplier template, language and layout, with extra hard cases; in production, audit auto-accepted records by stratified random sampling and estimate their error rate with a confidence interval.
 4. **Stable batch runs:** for the 503 and 429 errors seen here, add call timeouts, retries by error type and resumable batches, then repeat several full live runs.
 
 ## AI assistance
 
-- **Me:** decided the extraction rules and edge cases from the requirements (whether EUH codes count, how to handle hidden trade names, how to split codes, whether to keep suffixes); decided the structure and requirements of the prompt; designed the overall architecture and code structure; labelled the golden set by hand; designed the evaluation metrics and methods (field accuracy, review routing, fault injection); reviewed the code and tests.
+- **Me:** decided the extraction rules and edge cases from the requirements (whether EUH codes count, how to handle hidden trade names, how to split codes, whether to keep suffixes); decided the structure and requirements of the prompt; designed the overall architecture and code structure; labelled the golden set by hand; designed the evaluation metrics and methods (field accuracy, wrong values auto-accepted, fault-injection tests); reviewed the code and tests.
 - **Claude Code (Claude Opus 5.5):** helped explore the PDF structure and ran small experiments (trying OCR, comparing PDF libraries); drafted the module code, tests and documentation from the agreed design; built test cases for different situations.
 
 How I checked the AI's output:
